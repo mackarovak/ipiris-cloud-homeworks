@@ -33,15 +33,18 @@ check_keys() {
 
 create() {
     check_keys
+    local id
 
-    if [[ -z "$(find_resource "$NETWORK" vpc network)" ]]; then
+    id=$(find_resource "$NETWORK" vpc network)
+    if [[ -z "$id" ]]; then
         yc vpc network create --name "$NETWORK"
         echo "Сеть создана: $NETWORK"
     else
         echo "Сеть уже существует: $NETWORK"
     fi
 
-    if [[ -z "$(find_resource "$SUBNET" vpc subnet)" ]]; then
+    id=$(find_resource "$SUBNET" vpc subnet)
+    if [[ -z "$id" ]]; then
         yc vpc subnet create \
             --name "$SUBNET" \
             --network-name "$NETWORK" \
@@ -52,7 +55,8 @@ create() {
         echo "Подсеть уже существует: $SUBNET"
     fi
 
-    if [[ -z "$(find_resource "$VM" compute instance)" ]]; then
+    id=$(find_resource "$VM" compute instance)
+    if [[ -z "$id" ]]; then
         local disk_id
         local boot_args
 

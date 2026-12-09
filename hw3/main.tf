@@ -19,9 +19,6 @@ locals {
   vm     = "${local.prefix}-docker-engine"
 }
 
-data "yandex_compute_image" "coi" {
-  family = "container-optimized-image"
-}
 
 resource "yandex_vpc_network" "network" {
   name = "${local.prefix}-network"
@@ -55,7 +52,7 @@ resource "yandex_compute_instance" "vm" {
 
     initialize_params {
       name     = "${local.vm}-boot-disk"
-      image_id = data.yandex_compute_image.coi.id
+      image_id = "fd856o9gre2ce6j9ln6a"
       type     = "network-ssd"
       size     = 25
     }
@@ -67,7 +64,7 @@ resource "yandex_compute_instance" "vm" {
   }
 
   metadata = {
-    ssh-keys = "yc-user:${trimspace(file(pathexpand("~/.ssh/ipiris07-docker-engine.pub")))}"
+    ssh-keys       = "yc-user:${trimspace(file(pathexpand("~/.ssh/ipiris07-docker-engine.pub")))}"
     docker-compose = file("${path.module}/docker-compose.yaml")
   }
 }
